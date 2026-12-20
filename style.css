@@ -6,6 +6,7 @@
   --gray: hsl(0, 0%, 59%);
   --very-dark-blue: hsl(209, 33%, 12%);
   --white: hsl(0, 0%, 100%);
+  --shadow-blue: 0 5px 10px 2px hsla(223, 87%, 63%, 0.25);
   --font-family: "Libre Franklin", sans-serif;
 }
 
@@ -21,10 +22,11 @@ body {
   font-family: var(--font-family);
   background-color: var(--white);
   color: var(--very-dark-blue);
-  min-height: 100vh;
+  min-block-size: 100vh;
   display: flex;
   justify-content: center;
-  padding: 5rem 1.75rem 2.5rem;
+  padding-block: 5rem 2.5rem;
+  padding-inline: 1.75rem;
 }
 
 .sr-only {
@@ -40,8 +42,8 @@ body {
 }
 
 .container {
-  width: 100%;
-  max-width: 640px;
+  inline-size: 100%;
+  max-inline-size: 640px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,15 +52,15 @@ body {
 
 /* Header */
 .logo {
-  width: 56px;
-  margin-bottom: 2.25rem;
+  inline-size: 56px;
+  margin-block-end: 2.25rem;
 }
 
 .title {
-  font-size: 1.375rem;
+  font-size: clamp(1.375rem, 4vw, 3rem);
   font-weight: 300;
   color: var(--gray);
-  margin-bottom: 1rem;
+  margin-block-end: 1rem;
   letter-spacing: -0.01em;
 }
 
@@ -71,29 +73,29 @@ body {
   font-size: 0.75rem;
   font-weight: 300;
   color: var(--very-dark-blue);
-  margin-bottom: 2rem;
+  margin-block-end: 2rem;
 }
 
 /* Form */
 .notify-form {
-  width: 100%;
-  max-width: 280px;
+  inline-size: 100%;
+  max-inline-size: 280px;
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
-  margin-bottom: 4.5rem;
+  margin-block-end: 4.5rem;
 }
 
 .input-group {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  inline-size: 100%;
 }
 
 .input-group input {
-  width: 100%;
-  height: 40px;
-  padding: 0 2rem;
+  inline-size: 100%;
+  block-size: 40px;
+  padding-inline: 2rem;
   border-radius: 999px;
   border: 1px solid var(--pale-blue);
   font-family: inherit;
@@ -120,8 +122,7 @@ body {
   font-size: 0.625rem;
   font-style: italic;
   color: var(--light-red);
-  margin-top: 0.375rem;
-  margin-bottom: 0.625rem;
+  margin-block: 0.375rem 0.625rem;
   text-align: center;
 }
 
@@ -130,8 +131,8 @@ body {
 }
 
 .btn-submit {
-  width: 100%;
-  height: 40px;
+  inline-size: 100%;
+  block-size: 40px;
   border: none;
   border-radius: 999px;
   background-color: var(--blue);
@@ -140,7 +141,7 @@ body {
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 5px 10px 2px hsla(223, 87%, 63%, 0.25);
+  box-shadow: var(--shadow-blue);
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
@@ -154,13 +155,13 @@ body {
 
 /* Hero image */
 .hero-image-wrapper {
-  width: 100%;
-  margin-bottom: 7.5rem;
+  inline-size: 100%;
+  margin-block-end: 7.5rem;
 }
 
 .hero-image {
-  width: 100%;
-  height: auto;
+  inline-size: 100%;
+  block-size: auto;
   display: block;
 }
 
@@ -178,8 +179,8 @@ body {
 }
 
 .social-icon {
-  width: 32px;
-  height: 32px;
+  inline-size: 32px;
+  block-size: 32px;
   border-radius: 50%;
   border: 1px solid hsla(223, 100%, 88%, 0.7);
   color: var(--blue);
@@ -202,33 +203,44 @@ body {
   color: var(--gray);
 }
 
-/* Desktop layout */
-@media (min-width: 700px) {
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Desktop layout (700px / 16px = 43.75em) */
+@media (min-width: 43.75em) {
   body {
-    padding: 5.25rem 2rem 3rem;
+    padding-block: 5.25rem 3rem;
+    padding-inline: 2rem;
   }
 
   .logo {
-    width: 90px;
-    margin-bottom: 2.75rem;
+    inline-size: 90px;
+    margin-block-end: 2.75rem;
   }
 
   .title {
     font-size: 3rem;
-    margin-bottom: 1rem;
+    margin-block-end: 1rem;
   }
 
   .subtitle {
     font-size: 1.25rem;
-    margin-bottom: 2.5rem;
+    margin-block-end: 2.5rem;
   }
 
   .notify-form {
-    max-width: 637px;
+    max-inline-size: 637px;
     flex-direction: row;
     align-items: flex-start;
     gap: 1rem;
-    margin-bottom: 5.75rem;
+    margin-block-end: 5.75rem;
   }
 
   .input-group {
@@ -236,27 +248,26 @@ body {
   }
 
   .input-group input {
-    height: 56px;
+    block-size: 56px;
     font-size: 1rem;
   }
 
   .error-message {
     font-size: 0.75rem;
-    text-align: left;
-    padding-left: 2rem;
-    margin-top: 0.45rem;
-    margin-bottom: 0;
+    text-align: start;
+    padding-inline-start: 2rem;
+    margin-block: 0.45rem 0;
   }
 
   .btn-submit {
-    width: 200px;
-    height: 56px;
+    inline-size: 200px;
+    block-size: 56px;
     font-size: 1rem;
     flex-shrink: 0;
   }
 
   .hero-image-wrapper {
-    margin-bottom: 4.5rem;
+    margin-block-end: 4.5rem;
   }
 
   .copyright {
